@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Conocé el trabajo del Refugio para Gatos Sonia Dias Leite en Villa Gesell y las formas de colaborar con donaciones, voluntariado y adopciones.">
+  <title>Refugio para Gatos Sonia Dias Leite | Villa Gesell</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- ORGANISMO: cabecera | MOLÉCULAS: identidad, navegacion -->
+  <header class="cabecera">
+    <a class="identidad" href="#inicio">
+      <!-- Reemplazar por el logo autorizado del refugio. -->
+      <img class="identidad__logo" src="imagenes/logo-refugio.png" alt="Logo del Refugio para Gatos Sonia Dias Leite">
+      <span class="identidad__nombre">Refugio para Gatos Sonia Dias Leite</span>
+    </a>
+    <nav class="navegacion">
+      <input class="navegacion__control" type="checkbox" id="menu-principal">
+      <label class="navegacion__boton" for="menu-principal">Menú</label>
+      <ul class="navegacion__lista">
+        <li><a class="navegacion__enlace" href="#inicio">Inicio</a></li>
+        <li><a class="navegacion__enlace" href="#sobre-refugio">Sobre el refugio</a></li>
+        <li><a class="navegacion__enlace" href="#como-ayudar">Cómo ayudar</a></li>
+        <li><a class="navegacion__enlace" href="#voluntariado">Voluntariado</a></li>
+        <li><a class="navegacion__enlace" href="#adopciones">Adopciones</a></li>
+        <li><a class="navegacion__enlace" href="#contacto">Contacto</a></li>
+         <li><a class="navegacion__enlace" href="documentacion.html">Documentación</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="contenido-principal">
+    <!-- ORGANISMO: hero | MOLÉCULA: acciones -->
+    <section class="hero" id="inicio">
+      <h1 class="titulo">Cada gato merece una oportunidad</h1>
+      <p class="texto">El Refugio para Gatos Sonia Dias Leite, ubicado en Villa Gesell, se dedica al cuidado y protección de gatos en situación de calle, brindándoles un espacio seguro mientras esperan encontrar un hogar. Su labor también depende del acompañamiento de la comunidad, a través de donaciones, voluntariado y hogares de tránsito. Conocé su trabajo y descubrí cómo podés colaborar.</p>
+      <p class="acciones">
+        <a class="boton boton--principal" href="#voluntariado">Sumate al voluntariado</a>
+       <a class="boton boton--secundario" href="#como-ayudar">Quiero donar</a>
+      </p>
+      <!-- Incorporar fotografía autorizada; adaptar el alt a la imagen definitiva. -->
+      <img class="hero__imagen" src="imagenes/gato-inicio.jpg" alt="Gato rescatado descansando en el refugio">
+    </section>
+
+    <!-- ORGANISMO: sobre-refugio | MOLÉCULA: tarjeta-estadistica -->
+    <section class="sobre-refugio" id="sobre-refugio">
+      <h2 class="titulo">Sobre el refugio</h2>
+      <p class="texto">El refugio brinda cuidado, alojamiento y acompañamiento a gatos que necesitan protección. Entre sus actividades se encuentran la alimentación, la higiene, la atención veterinaria y la búsqueda de hogares responsables.</p>
+      <article class="tarjeta-estadistica">
+        <img class="tarjeta-estadistica__icono" src="imagenes/icono-gatos.png" alt="">
+        <h3 class="tarjeta-estadistica__titulo">45 Gatos refugiados</h3>
+      </article>
+      <article class="tarjeta-estadistica">
+        <img class="tarjeta-estadistica__icono" src="imagenes/icono-castraciones.png" alt="">
+        <h3 class="tarjeta-estadistica__titulo">120 Castraciones realizadas</h3>
+      </article>
+      <article class="tarjeta-estadistica">
+        <img class="tarjeta-estadistica__icono" src="imagenes/icono-adopciones.png" alt="">
+        <h3 class="tarjeta-estadistica__titulo">68 Adopciones realizadas</h3>
+      </article>
+    </section>
+
+    <!-- ORGANISMO: ayuda | MOLÉCULAS: tarjeta-donacion, datos-bancarios, tarjeta-necesidad -->
+    <section class="ayuda" id="como-ayudar">
+      <h2 class="titulo">¿Cómo ayudar?</h2>
+      <p class="texto">Podés colaborar con donaciones económicas o con insumos para el cuidado diario de los gatos.</p>
+      <article class="tarjeta-donacion" id="donaciones">
+        <h3 class="tarjeta-donacion__titulo"><img class="tarjeta-donacion__icono" src="imagenes/icono-donaciones.png" alt="">Donaciones económicas</h3>
+        <p class="texto">Las donaciones ayudan a cubrir gastos de alimentación, higiene y atención veterinaria.</p>
+        <section class="datos-bancarios">
+          <h4 class="datos-bancarios__titulo">Datos para transferir</h4>
+          <dl class="datos-bancarios__lista">
+            <dt class="datos-bancarios__nombre">Alias</dt>
+            <dd class="datos-bancarios__valor" id="alias">gato.rescate</dd>
+            <dt class="datos-bancarios__nombre">CVU</dt>
+            <dd class="datos-bancarios__valor">000113736823483463</dd>
+            <dt class="datos-bancarios__nombre">Referencia para la transferencia</dt>
+            <dd class="datos-bancarios__valor">Sonia Dias Leite, Banco Nación</dd>
+          </dl>
+          <button class="boton boton--secundario" type="button"onclick="navigator.clipboard.writeText(document.getElementById('alias').textContent)">Copiar alias</button>
+        </section>
+      </article>
+      <article class="tarjeta-necesidad">
+        <h3 class="tarjeta-necesidad__titulo"><img class="tarjeta-necesidad__icono" src="imagenes/icono-insumos.png" alt="">Donación de insumos</h3>
+        <p class="texto">También podés colaborar con elementos para las necesidades del refugio:</p>
+        <ul class="tarjeta-necesidad__lista">
+          <li>Alimento para gatos.</li>
+          <li>Arena sanitaria y productos de higiene.</li>
+          <li>Insumos para la atención veterinaria.</li>
+          <li>Mantas, frazadas y toallas.</li>
+          <li>Camitas y cuchas para el descanso.</li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- Agrupación semántica para distribuir voluntariado y adopciones juntos en desktop. -->
+    <section class="participacion">
+      <!-- ORGANISMO: voluntariado | MOLÉCULA: grupo-campo -->
+      <section class="voluntariado" id="voluntariado">
+        <h2 class="titulo">Sumate al voluntariado</h2>
+        <p class="texto">Si te interesa colaborar en las actividades del refugio, completá el formulario para manifestar tu interés.</p>
+        <!-- Incorporar fotografía autorizada; adaptar el alt a la imagen definitiva. -->
+        <img class="imagen" src="imagenes/voluntariado.jpg" alt="Persona colaborando con el cuidado de un gato">
+        <form class="voluntariado__formulario"action="https://formsubmit.co/sofiagaldeano01@gmail.com" method="POST">
+          <h3 class="voluntariado__subtitulo">Formulario de inscripción</h3>
+          <label class="grupo-campo" for="nombre">
+            Nombre y apellido
+            <input class="campo" type="text" id="nombre" name="nombre" autocomplete="name" required>
+          </label>
+          <label class="grupo-campo" for="telefono">
+            Teléfono
+            <input class="campo" type="tel" id="telefono" name="telefono" autocomplete="tel" required>
+          </label>
+          <label class="grupo-campo" for="correo">
+            Email
+            <input class="campo" type="email" id="correo" name="correo" autocomplete="email">
+          </label>
+          <p class="voluntariado__pregunta">¿Cómo te gustaría colaborar?</p>
+          <label class="voluntariado__opcion">
+            <input type="checkbox" name="colaboracion" value="actividades-voluntariado">
+            Actividades de voluntariado
+          </label>
+          <label class="voluntariado__opcion">
+            <input type="checkbox" name="colaboracion" value="hogar-transito">
+            Hogar de tránsito
+          </label>
+          <button class="boton boton--principal" type="submit">Enviar inscripción</button>
+        </form>
+      </section>
+
+      <!-- ORGANISMO: adopciones (aside) | MOLÉCULA: tarjeta-adopcion -->
+      <aside class="adopciones" id="adopciones">
+        <h2 class="titulo">Adopciones</h2>
+        <p class="texto">Conocé a los gatos que buscan un hogar y consultá cómo realizar una adopción responsable.</p>
+        <ul class="adopciones__lista">
+          <li>
+            <article class="tarjeta-adopcion">
+              <img class="tarjeta-adopcion__imagen" src="imagenes/gato-adopcion-1.jpg" alt="Foto gato neglo con blanco">
+              <h3 class="tarjeta-adopcion__titulo">Tito</h3>
+              <p class="texto">Un gordito simpático y lleno de ternura, tiene entre 4 o 5 meses y espera ser adoptado</p>
+              <a class="enlace boton boton--secundario" href="https://www.instagram.com/refugio_sonia_leite_villagesel/">Consultar adopción</a>
+            </article>
+          </li>
+          <li>
+            <article class="tarjeta-adopcion">
+              <img class="tarjeta-adopcion__imagen" src="imagenes/gato-adopcion-2.jpg" alt="Foto gata bebe gris">
+              <h3 class="tarjeta-adopcion__titulo">Azul</h3>
+              <p class="texto">Está gatita bebé color gris plomo, tiene dos meses y busca una familia.</p>
+              <a class="enlace boton boton--secundario" href="https://www.instagram.com/refugio_sonia_leite_villagesel/">Consultar adopción</a>
+            </article>
+          </li>
+        </ul>
+      </aside>
+    </section>
+  </main>
+
+  <!-- ORGANISMO: contacto | MOLÉCULAS: redes-sociales, ubicacion -->
+  <footer class="contacto" id="contacto">
+  <h2 class="titulo">Contacto</h2>
+  <section class="contacto__informacion">
+    <p class="texto">Refugio para Gatos Sonia Dias Leite</p>
+    <address class="ubicacion__direccion">Calle 112 y Avenida 32, Villa Gesell, Buenos Aires. </address>
+    <nav class="redes-sociales">
+      <ul class="redes-sociales__lista">
+        <li>
+          <a class="redes-sociales__enlace" href="https://www.instagram.com/refugio_sonia_leite_villagesel/">
+            <img class="redes-sociales__icono" src="imagenes/icono-instagram.png" alt="">
+            Instagram
+          </a>
+        </li>
+        <li>
+          <a class="redes-sociales__enlace" href="https://www.facebook.com/gatosrefugio">
+            <img class="redes-sociales__icono" src="imagenes/icono-facebook.png" alt="">
+            Facebook
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </section>
+  <section class="ubicacion">
+      <iframe class="ubicacion__mapa" title="Mapa general de Villa Gesell, Buenos Aires" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3175.673691847979!2d-56.997099000000006!3d-37.2554488!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x959b6185f6377a9f%3A0x6a01a784cf813c8f!2sRefugio%20para%20Gatos%20Sonia%20Dias%20Leite%20Villa%20Gesell!5e0!3m2!1ses-419!2sar!4v1795808032907!5m2!1ses-419!2sar"  loading="lazy"></iframe>
+  </section>
+</footer>
+   <a class="redes-sociales__enlace" href="documentacion.html"> <img class="redes-sociales__icono" src="imagenes/icono-enlace.png" alt="">Documentación del sistema de diseño</a>
+</body>
+</html>

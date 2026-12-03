@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+
+<html lang="es-AR">
+
+<head>
+   <meta charset="utf-8" />
+   <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+   <meta content="Documentación del sistema de diseño del sitio Refugio para Gatos Sonia Dias Leite."
+      name="description" />
+   <title>Sistema de diseño | Refugio Sonia Dias Leite</title>
+   <link href="styles.css" rel="stylesheet" />
+</head>
+
+<body>
+   <header class="cabecera">
+      <a class="identidad" href="index.html#inicio">
+         <img alt="Logo del refugio" class="identidad__logo" src="imagenes/logo-refugio.png" />
+         <span class="identidad__nombre">Refugio para Gatos Sonia Dias Leite</span>
+      </a>
+      <nav aria-label="Navegación de documentación" class="navegacion">
+         <input class="navegacion__control" id="menu-documentacion" type="checkbox" />
+         <label class="navegacion__boton" for="menu-documentacion">Menú</label>
+         <ul class="navegacion__lista">
+            <li><a class="navegacion__enlace" href="index.html">Volver al sitio</a></li>
+         </ul>
+      </nav>
+   </header>
+   <main id="contenido-principal" class="documentacion">
+      <section class="sobre-refugio" id="documentacion">
+         <h1 class="titulo">Documentación del sistema de diseño</h1>
+         <p class="texto">Se reúne las decisiones de diseño, las variables, los componentes y la estructura responsive
+            del sitio.</p>
+      </section>
+      <section class="tarjeta-donacion" id="caso">
+         <h2 class="titulo">1. Sobre el proyecto</h2>
+         <p class="texto">El Refugio para Gatos Sonia Dias Leite es una organización sin fines de lucro ubicada en Villa
+            Gesell, dedicada al cuidado, albergue y tránsito de gatos en situación de calle, promoviendo su salud y
+            adopción responsable.
+            En relacion al funcionamiento del refugio, el sitio web está dirigido a personas mayores de 18 años
+            residentes de Villa Gesell, interesadas en el bienestar animal y en la colaboracion con el mismo. Su
+            objetivo es visibilizar el trabajo de la organización y fomentar la participación de la comunidad, reuniendo
+            en un mismo espacio información sobre sus actividades, donaciones, voluntariado y adopciones.</p>
+      </section>
+      <section class="tarjeta-donacion" id="referencia">
+         <h2 class="titulo">2. Análisis de referencia</h2>
+         <p class="texto">En la Etapa 1.2 se analizó la interfaz del diario Hoy de La Plata, identificando sus átomos,
+            moléculas, organismos y variables de diseño. Este análisis permitió reconocer cómo las jerarquías
+            tipográficas y la distribución de los contenidos en tarjetas contribuían a organizar la información. De esta
+            forma, para el sitio del refugio se tuvieron en cuenta estos aspectos al definir la estructura de los
+            componentes, los tamaños tipográficos y los espaciados. Además, se buscó establecer una paleta de colores
+            más consistente que la del diario analizado.</p>
+      </section>
+      <section class="tarjeta-donacion" id="variables">
+         <h2 class="titulo">3. Variables del sistema</h2>
+         <p class="texto">Muestra de las variables que componen la paleta de colores, tipografia,y espaciados.</p>
+         <img alt="muestra variables del sistema" class="imagen" src="imagenes/variables-sistema.png" />
+      </section>
+      <section class="tarjeta-donacion" id="componentes">
+         <h2 class="titulo">4. Inventario de componentes</h2>
+         <p class="texto">El sitio se organiza en átomos, moléculas y organismos.</p>
+         <p class="texto">-Átomos: botones, enlaces, títulos, textos, imágenes y campos de formulario.</p>
+         <p class="texto">-Moléculas: identidad, navegación, acciones del hero, tarjetas de estadísticas, donaciones, necesidades y adopción, datos bancarios, grupos de campos, redes sociales y ubicación.</p>
+         <p class="texto">-Organismos: cabecera, hero, sobre el refugio, cómo ayudar, voluntariado, adopciones y
+            contacto.</p>
+         <img alt="muestra de atomos, moleculas y organismos" class="imagen" src="imagenes/Inventario-componentes.png" />
+      </section>
+      <section class="tarjeta-donacion" id="layout">
+         <h2 class="titulo">5. Estructura responsive</h2>
+         <p class="texto">El diseño parte de una grilla principal de una columna. Cada sección utiliza grillas internas
+            que se adaptan al ancho disponible.</p>
+         <ul class="tarjeta-necesidad__lista">
+            <li>Mobile: secciones y tarjetas principalmente apiladas.</li>
+            <li>Tablet: hero en dos columnas, estadísticas en tres y bloques de ayuda en dos columnas.</li>
+            <li>Desktop: cabecera horizontal, secciones con columnas internas y voluntariado junto a adopciones.</li>
+         </ul>
+         <img alt="Organización del layout en mobile, tablet y desktop" class="imagen" src="imagenes/Estructura-layout.png" />
+      </section>
+      <section class="tarjeta-donacion" id="decisiones">
+         <h2 class="titulo">6. Decisiones técnicas</h2>
+         <p class="texto">La estructura principal del sitio se organiza a través de CSS Grid en una grilla base de una
+            columna, ubicando las secciones u organismos uno debajo del otro. De esta forma, dentro de cada sección se
+            utilizaron grillas internas de una, dos y tres columnas, según los contenidos y el tamaño de pantalla,
+            buscando facilitar la lectura y el acceso a las principales formas de colaboración, como las donaciones, el
+            voluntariado y las adopciones.
+            También se usaron container queries en las tarjetas de adopción para que puedan cambiar su distribución
+            según el espacio disponible en el contenedor. El aspecto más difícil de resolver fue la implementación del
+            diseño responsivo. Las secciones de voluntariado y adopciones fueron las más complejas, al ser necesario
+            ajustar las columnas para ubicar la imagen y los campos del formulario al lado de la sección de adopciones.
+         </p>
+      </section>
+   </main>
+   <a class="boton boton--principal" href="index.html">Volver al sitio principal </a>
+</body>
+
+</html>

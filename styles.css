@@ -1,0 +1,1095 @@
+/* REFUGIO SONIA DIAS LEITE - ETAPA 3
+   Primero mobile. CSS Grid organiza el sitio.
+   Las media queries adaptan la página a tablet y desktop.
+   La container query adapta una tarjeta de adopción.
+*/
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap");
+
+/* 1. VARIABLES DE LA ETAPA 2 */
+:root {
+  --color-accion: #C3FF93;
+  --color-acción-hover: #5D982C;
+  --color-acento: #FFD95E;
+  --color-superficie: #FFFFFF;
+  --color-fondo-alternativo: #F8FFDB;
+  --color-borde: #C8D6B5;
+  --color-texto: #1A1A18;
+
+  --tipografia-principal: "Inter", sans-serif;
+  --texto-sm: 14px;
+  --texto-base: 16px;
+  --texto-lg: 32px;
+  --texto-display: 48px;
+  --texto-seccion-compacta: 24px;
+  --texto-tarjeta: 20px;
+  --texto-xs: 13px;
+
+  --espacio-xs: 8px;
+  --espacio-sm: 16px;
+  --espacio-md: 24px;
+  --espacio-lg: 48px;
+
+  --borde-sutil: 1px solid var(--color-borde);
+  --radio-sm: 8px;
+  --radio-md: 16px;
+  --radio-lg: 999px;
+
+  /* Pocas variables extra para mantener coherencia tipográfica */
+  --peso-medio: 600;
+  --peso-negrita: 700;
+  --peso-fuerte: 800;
+  --interlineado: 1.5;
+  --interlineado-titulo: 1.2;
+  --sombra: 0 5px 12px var(--color-borde);
+}
+
+/* 2. BASE: MOBILE Y GRILLA PRINCIPAL */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: var(--espacio-sm);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--espacio-md);
+  font-family: var(--tipografia-principal);
+  font-size: var(--texto-base);
+  line-height: var(--interlineado);
+  color: var(--color-texto);
+  background: var(--color-superficie);
+}
+
+main {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--espacio-md);
+  min-width: 0;
+}
+
+.cabecera,
+.hero,
+.sobre-refugio,
+.ayuda,
+.participacion,
+.contacto {
+  width: 100%;
+  max-width: 1440px;
+  min-width: 0;
+  margin-inline: auto;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+dl,
+dd {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+}
+
+img {
+  max-width: 100%;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: .65;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-acción-hover);
+}
+
+[id] {
+  scroll-margin-top: var(--espacio-md);
+}
+
+/* 3. ÁTOMOS: ESTILOS REUTILIZABLES */
+.titulo {
+  font-size: var(--texto-lg);
+  font-weight: var(--peso-fuerte);
+  line-height: var(--interlineado-titulo);
+}
+
+.texto {
+  max-width: 68ch;
+}
+
+.enlace {
+  font-size: var(--texto-sm);
+  font-weight: var(--peso-negrita);
+  color: var(--color-texto);
+}
+
+.imagen {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+  border-radius: var(--radio-md);
+}
+
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: var(--espacio-xs) var(--espacio-md);
+  border: 0;
+  border-radius: var(--radio-lg);
+  font-weight: var(--peso-negrita);
+  color: var(--color-texto);
+  text-decoration: none;
+  text-align: center;
+}
+
+.boton--principal {
+  background: var(--color-accion);
+}
+
+.boton--secundario {
+  background: var(--color-acento);
+}
+
+.boton--principal:hover:not(:disabled) {
+  background: var(--color-acción-hover);
+  color: var(--color-superficie);
+}
+
+.boton--secundario:hover:not(:disabled) {
+  text-decoration: underline;
+}
+
+/* 4. CABECERA Y MENÚ SIN JAVASCRIPT */
+.cabecera {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: var(--espacio-xs);
+  padding: var(--espacio-xs) var(--espacio-sm);
+  position: relative;
+  border-radius: var(--radio-md);
+  background: var(--color-accion);
+}
+
+.identidad {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-xs);
+  color: var(--color-texto);
+  font-weight: var(--peso-fuerte);
+  text-decoration: none;
+}
+
+.identidad__logo {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  object-fit: contain;
+  border-radius: var(--radio-sm);
+}
+
+.identidad__nombre {
+  max-width: 22ch;
+  font-size: var(--texto-sm);
+}
+
+.navegacion {
+  justify-self: end;
+}
+
+.navegacion__control {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.navegacion__boton {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espacio-xs);
+  padding: var(--espacio-xs);
+  min-height: 44px;
+  border: var(--borde-sutil);
+  border-radius: var(--radio-sm);
+  background: var(--color-superficie);
+  font-size: var(--texto-sm);
+  font-weight: var(--peso-negrita);
+  cursor: pointer;
+}
+
+.navegacion__boton::before {
+  content: "☰";
+}
+
+.navegacion__control:checked+.navegacion__boton::before {
+  content: "✕";
+}
+
+.navegacion__control:focus-visible+.navegacion__boton {
+  outline: 3px solid var(--color-acción-hover);
+}
+
+.navegacion__lista {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 5;
+  padding: var(--espacio-sm);
+  gap: var(--espacio-xs);
+  border: var(--borde-sutil);
+  border-radius: var(--radio-md);
+  background: var(--color-accion);
+  list-style: none;
+}
+
+.navegacion__control:checked~.navegacion__lista {
+  display: grid;
+}
+
+.navegacion__enlace {
+  display: block;
+  padding: var(--espacio-xs);
+  font-size: var(--texto-sm);
+  color: var(--color-texto);
+  font-weight: var(--peso-medio);
+  text-decoration: none;
+  border-radius: var(--radio-lg);
+}
+
+.navegacion__enlace:hover {
+  text-decoration: underline;
+  background: var(--color-acento);
+}
+
+/* 5. HERO */
+.hero {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--espacio-sm);
+  padding: 0;
+}
+
+.hero>.texto {
+  max-width: 100%;
+}
+
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-sm);
+}
+
+.hero__imagen {
+  display: block;
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+  border-radius: var(--radio-md);
+  background: var(--color-fondo-alternativo);
+}
+
+/* 6. SOBRE EL REFUGIO */
+.sobre-refugio {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--espacio-sm);
+  padding: var(--espacio-md);
+  border-radius: var(--radio-md);
+  background: var(--color-fondo-alternativo);
+}
+
+.sobre-refugio>.titulo,
+.sobre-refugio>.texto {
+  grid-column: 1 / -1;
+}
+
+.tarjeta-estadistica {
+  display: grid;
+  grid-template-columns: 56px auto;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espacio-xs) var(--espacio-sm);
+  padding: var(--espacio-md);
+  min-width: 0;
+  border: var(--borde-sutil);
+  border-radius: var(--radio-md);
+  background: var(--color-superficie);
+  box-shadow: var(--sombra);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tarjeta-estadistica:hover {
+  transform: translateY(-4px);
+}
+
+.tarjeta-estadistica__icono {
+  grid-column: 1;
+  grid-row: 1;
+  width: 56px;
+  height: 56px;
+  padding: var(--espacio-xs);
+  object-fit: contain;
+  border-radius: var(--radio-md);
+  background: var(--color-fondo-alternativo);
+}
+
+.tarjeta-estadistica__titulo {
+  grid-column: 2;
+  grid-row: 1;
+  font-size: var(--texto-base);
+  line-height: var(--interlineado-titulo);
+}
+
+/* 7. CÓMO AYUDAR */
+.ayuda {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--espacio-sm);
+  padding-block: 0;
+}
+
+.ayuda>.titulo,
+.ayuda>.texto {
+  grid-column: 1 / -1;
+}
+
+.ayuda>.texto {
+  max-width: none;
+}
+
+.tarjeta-donacion,
+.tarjeta-necesidad {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-content: start;
+  gap: var(--espacio-xs);
+  padding: var(--espacio-sm);
+  min-width: 0;
+  border: var(--borde-sutil);
+  border-radius: var(--radio-md);
+  background: var(--color-superficie);
+  box-shadow: var(--sombra);
+}
+
+.tarjeta-donacion__titulo,
+.tarjeta-necesidad__titulo {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-xs);
+  font-size: var(--texto-tarjeta);
+}
+
+.tarjeta-donacion__icono,
+.tarjeta-necesidad__icono {
+  width: 32px;
+  height: 32px;
+  padding: var(--espacio-xs);
+  border-radius: var(--radio-sm);
+  background: var(--color-accion);
+}
+
+.tarjeta-donacion>.texto,
+.tarjeta-necesidad>.texto {
+  font-size: var(--texto-sm);
+}
+
+.datos-bancarios {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--espacio-xs);
+  padding: var(--espacio-xs);
+  border: var(--borde-sutil);
+  border-radius: var(--radio-md);
+  background: var(--color-fondo-alternativo);
+}
+
+.datos-bancarios__titulo {
+  font-size: var(--texto-base);
+}
+
+.datos-bancarios__lista {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--espacio-xs);
+}
+
+.datos-bancarios__nombre {
+  font-size: var(--texto-sm);
+  font-weight: var(--peso-negrita);
+}
+
+.datos-bancarios__valor {
+  font-size: var(--texto-sm);
+  overflow-wrap: anywhere;
+}
+
+/* Botón de copiar alias más compacto que los botones principales. */
+.datos-bancarios>.boton {
+  justify-self: start;
+  min-height: 38px;
+  padding: var(--espacio-xs) var(--espacio-sm);
+  font-size: var(--texto-sm);
+}
+
+.tarjeta-necesidad__lista {
+  display: grid;
+  gap: var(--espacio-xs);
+  padding-left: var(--espacio-md);
+}
+
+.tarjeta-necesidad__lista li::marker {
+  color: var(--color-acción-hover);
+}
+
+/* 8. VOLUNTARIADO Y ADOPCIONES */
+/* Todos los títulos principales h2 tienen el mismo tamaño. */
+h2.titulo {
+  font-size: var(--texto-seccion-compacta);
+}
+
+.participacion {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--espacio-md);
+}
+
+.voluntariado,
+.adopciones {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-content: start;
+  gap: var(--espacio-xs);
+  padding: var(--espacio-xs);
+  min-width: 0;
+  border: var(--borde-sutil);
+  border-radius: var(--radio-md);
+  box-shadow: var(--sombra);
+}
+
+.voluntariado {
+  background: var(--color-fondo-alternativo);
+}
+
+.voluntariado>.titulo,
+.voluntariado>.texto {
+  grid-column: 1 / -1;
+}
+
+.voluntariado>.imagen {
+  height: 100px;
+}
+
+.voluntariado__formulario {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--espacio-xs);
+  min-width: 0;
+}
+
+.voluntariado__subtitulo {
+  font-size: var(--texto-base);
+}
+
+.grupo-campo {
+  display: grid;
+  gap: 0;
+  font-size: var(--texto-sm);
+  font-weight: var(--peso-medio);
+}
+
+.campo {
+  width: 100%;
+  min-width: 0;
+  min-height: 40px;
+  padding: 0 var(--espacio-sm);
+  border: var(--borde-sutil);
+  border-radius: var(--radio-sm);
+  background: var(--color-superficie);
+  color: var(--color-texto);
+  font-size: var(--texto-base);
+}
+
+.voluntariado__pregunta {
+  font-size: var(--texto-sm);
+  font-weight: var(--peso-medio);
+}
+
+.voluntariado__opcion {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-xs);
+  padding: var(--espacio-xs);
+  border: var(--borde-sutil);
+  border-radius: var(--radio-sm);
+  background: var(--color-superficie);
+  font-size: var(--texto-sm);
+  cursor: pointer;
+}
+
+.voluntariado__opcion input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--color-acción-hover);
+}
+
+.voluntariado__formulario>.boton {
+  width: 100%;
+  justify-self: stretch;
+  min-height: 40px;
+  padding: 0 var(--espacio-sm);
+}
+
+.adopciones {
+  background: var(--color-superficie);
+}
+
+.adopciones>.texto {
+  font-size: var(--texto-sm);
+}
+
+.adopciones__lista {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--espacio-xs);
+  list-style: none;
+}
+
+/* Container query: la tarjeta cambia según el ancho de su <li>. */
+.adopciones__lista>li {
+  container-type: inline-size;
+  min-width: 0;
+}
+
+.tarjeta-adopcion {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--espacio-xs);
+  padding-bottom: var(--espacio-xs);
+  min-width: 0;
+  overflow: hidden;
+  border: var(--borde-sutil);
+  border-radius: var(--radio-md);
+  background: var(--color-superficie);
+  box-shadow: var(--sombra);
+}
+
+.tarjeta-adopcion__imagen {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+}
+
+.tarjeta-adopcion__titulo,
+.tarjeta-adopcion>.texto,
+.tarjeta-adopcion>.enlace {
+  padding-inline: var(--espacio-sm);
+}
+
+.tarjeta-adopcion__titulo {
+  font-size: var(--texto-base);
+}
+
+.tarjeta-adopcion>.texto {
+  font-size: var(--texto-xs);
+  line-height: var(--interlineado-titulo);
+}
+
+.tarjeta-adopcion>.enlace {
+  justify-self: start;
+}
+
+.tarjeta-adopcion>.enlace.boton {
+  width: 100%;
+  justify-self: stretch;
+  min-height: 30px;
+  padding: 0 var(--espacio-sm);
+  font-size: var(--texto-xs);
+}
+
+@container (min-width: 265px) {
+  .tarjeta-adopcion {
+    grid-template-columns: 88px 1fr;
+    gap: var(--espacio-xs) var(--espacio-sm);
+    align-items: center;
+    padding: var(--espacio-xs);
+  }
+
+  .tarjeta-adopcion__imagen {
+    grid-column: 1;
+    grid-row: 1 / 4;
+    height: 88px;
+    border-radius: var(--radio-sm);
+  }
+
+  .tarjeta-adopcion__titulo,
+  .tarjeta-adopcion>.texto,
+  .tarjeta-adopcion>.enlace {
+    grid-column: 2;
+    padding-inline: 0;
+  }
+}
+
+@container (min-width: 400px) {
+  .tarjeta-adopcion {
+    grid-template-columns: 104px 1fr;
+    padding: var(--espacio-sm);
+  }
+
+  .tarjeta-adopcion__imagen {
+    height: 104px;
+  }
+}
+
+
+/* 9. CONTACTO */
+.contacto {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-content: start;
+  gap: var(--espacio-xs);
+  padding: var(--espacio-xs);
+  border-radius: var(--radio-md);
+  background: var(--color-accion);
+}
+
+.contacto__informacion,
+.ubicacion {
+  display: grid;
+  gap: var(--espacio-xs);
+  align-content: start;
+  min-width: 0;
+}
+
+.contacto__subtitulo,
+.ubicacion__titulo {
+  font-size: var(--texto-base);
+}
+
+.redes-sociales__lista {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-sm);
+  list-style: none;
+}
+
+.redes-sociales__enlace {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espacio-xs);
+  color: var(--color-texto);
+  font-weight: var(--peso-negrita);
+}
+
+body>.redes-sociales__enlace {
+  justify-self: center;
+}
+
+.redes-sociales__icono {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+
+.ubicacion__direccion {
+  font-style: normal;
+  font-size: var(--texto-sm);
+}
+
+.contacto__informacion>.texto,
+.ubicacion>.texto {
+  font-size: var(--texto-sm);
+}
+
+.ubicacion__mapa {
+  display: block;
+  width: 100%;
+  height: 105px;
+  border: var(--borde-sutil);
+  border-radius: var(--radio-md);
+  background: var(--color-fondo-alternativo);
+}
+
+
+
+
+/* 10. TABLET: DESDE 768px */
+@media (min-width: 768px) {
+  body {
+    padding: var(--espacio-md);
+  }
+
+  h1.titulo {
+    font-size: var(--texto-lg);
+  }
+
+  .cabecera {
+    grid-template-columns: 1fr;
+    gap: var(--espacio-xs);
+    padding: var(--espacio-sm);
+  }
+
+  .identidad {
+    gap: var(--espacio-sm);
+  }
+
+  .identidad__logo {
+    width: 48px;
+    height: 48px;
+  }
+
+  .identidad__nombre {
+    max-width: 26ch;
+    font-size: var(--texto-base);
+  }
+
+  .navegacion {
+    justify-self: start;
+  }
+
+  .navegacion__control,
+  .navegacion__boton {
+    display: none;
+  }
+
+  .navegacion__lista {
+    display: flex;
+    position: static;
+    flex-wrap: wrap;
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+
+  .hero {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    gap: var(--espacio-sm) var(--espacio-md);
+  }
+
+  .hero>.titulo,
+  .hero>.texto,
+  .acciones {
+    grid-column: 1;
+  }
+
+  .hero__imagen {
+    grid-column: 2;
+    grid-row: 1 / 4;
+    height: 320px;
+  }
+
+  .sobre-refugio {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .ayuda {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--espacio-sm);
+    padding-block: 0;
+  }
+
+  .tarjeta-donacion,
+  .tarjeta-necesidad {
+    gap: var(--espacio-sm);
+    padding: var(--espacio-md);
+  }
+
+  .tarjeta-donacion__icono,
+  .tarjeta-necesidad__icono {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radio-md);
+  }
+
+  .datos-bancarios {
+    gap: var(--espacio-sm);
+    padding: var(--espacio-sm);
+  }
+
+  .datos-bancarios__lista {
+    grid-template-columns: 1fr;
+  }
+
+  .tarjeta-necesidad__lista {
+    gap: var(--espacio-sm);
+  }
+
+  .participacion {
+    gap: var(--espacio-md);
+  }
+
+  .voluntariado,
+  .adopciones {
+    padding: var(--espacio-sm);
+    gap: var(--espacio-xs);
+  }
+
+  .voluntariado {
+    grid-template-columns: .75fr 1.25fr;
+  }
+
+  .voluntariado>.titulo,
+  .voluntariado>.texto {
+    grid-column: 2;
+  }
+
+  .voluntariado>.imagen {
+    grid-column: 1;
+    grid-row: 1 / 4;
+    height: 330px;
+    min-height: 0;
+  }
+
+  .voluntariado__formulario {
+    grid-column: 2;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--espacio-xs);
+  }
+
+  .voluntariado__subtitulo,
+  .voluntariado__pregunta,
+  .voluntariado__formulario > .boton {
+  grid-column: 1 / -1;
+}
+
+  .grupo-campo {
+    gap: 0;
+  }
+
+  .adopciones__lista {
+    gap: var(--espacio-sm);
+  }
+
+  .contacto {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .contacto>.titulo {
+    grid-column: 1;
+  }
+
+  .contacto__informacion {
+    grid-column: 1;
+  }
+
+  .ubicacion {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    gap: var(--espacio-sm);
+  }
+
+  .contacto__informacion,
+  .ubicacion {
+    gap: var(--espacio-xs);
+  }
+
+  .contacto__informacion>.texto,
+  .ubicacion>.texto,
+  .ubicacion__direccion {
+    font-size: var(--texto-base);
+  }
+
+  .ubicacion__mapa {
+    height: 120px;
+  }
+}
+
+/* 11. DESKTOP: DESDE 1024px */
+@media (min-width: 1024px) {
+  body {
+    padding: var(--espacio-sm) var(--espacio-lg);
+    gap: var(--espacio-md);
+  }
+
+  h1.titulo {
+    font-size: var(--texto-display);
+  }
+
+  .cabecera {
+    grid-template-columns: auto 1fr;
+    gap: var(--espacio-md);
+    padding-block: var(--espacio-xs);
+  }
+
+  .navegacion {
+    justify-self: end;
+  }
+
+  .navegacion__lista {
+    justify-content: flex-end;
+  }
+
+  .hero {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--espacio-sm) var(--espacio-lg);
+    padding-block: 0;
+  }
+
+  .hero__imagen {
+    height: 300px;
+  }
+
+  .sobre-refugio>.texto {
+    max-width: none;
+  }
+
+  .tarjeta-estadistica {
+    padding: var(--espacio-sm);
+  }
+
+  .ayuda {
+    padding-block: 0;
+  }
+
+  .datos-bancarios {
+    grid-template-columns: 1fr auto;
+  }
+
+  .datos-bancarios__titulo {
+    grid-column: 1;
+  }
+
+  .datos-bancarios>.boton {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .datos-bancarios__lista {
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .participacion {
+    grid-template-columns: 2fr 1fr;
+    align-items: stretch;
+    gap: var(--espacio-md);
+  }
+
+  .voluntariado,
+  .adopciones {
+    padding: var(--espacio-sm);
+    gap: var(--espacio-xs);
+  }
+
+  .voluntariado {
+    grid-template-columns: .8fr 1.2fr;
+  }
+
+  .voluntariado>.titulo,
+  .voluntariado>.texto,
+  .voluntariado__formulario {
+    grid-column: 2;
+  }
+
+  .voluntariado>.imagen {
+    grid-column: 1;
+    grid-row: 1 / 4;
+    height: 0;
+    min-height: 100%;
+  }
+
+  .voluntariado>.texto,
+  .adopciones>.texto {
+    font-size: var(--texto-base);
+  }
+
+  .campo {
+    min-height: 36px;
+  }
+
+  .contacto {
+    grid-template-columns: 1fr 1.8fr;
+    gap: var(--espacio-xs) var(--espacio-md);
+    padding: var(--espacio-xs) var(--espacio-sm);
+  }
+
+  .contacto>.titulo {
+    grid-column: 1;
+  }
+
+  .contacto__informacion {
+    grid-column: 1;
+  }
+
+  .ubicacion {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    grid-template-columns: 1fr;
+    align-items: start;
+    gap: var(--espacio-xs);
+  }
+
+  .ubicacion__titulo,
+  .ubicacion__direccion,
+  .ubicacion>.texto {
+    grid-column: 1;
+  }
+
+  .ubicacion__mapa {
+    grid-column: 1;
+    grid-row: 1;
+    width: 100%;
+    height: 112px;
+    margin-top: var(--espacio-xs);
+  }
+
+  .ubicacion>.texto,
+  .ubicacion__direccion {
+    font-size: var(--texto-sm);
+  }
+}
+
+/* 12. DESKTOP ANCHO: CAMPOS LEGIBLES Y ALINEADOS */
+@media (min-width: 1280px) {
+
+ /* Dos campos por fila; el email ocupa la segunda fila completa. */
+  .voluntariado__formulario {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .voluntariado__formulario>.grupo-campo:nth-of-type(3) {
+    grid-column: 1 / -1;
+  }
+}
+
+/*documentacion */
+
+.documentacion .imagen {
+  width: 100%;
+  max-width: 900px;
+  height: auto;
+  justify-self: left;
+}
+
+@media (min-width: 1024px) {
+  .documentacion .texto {
+    max-width: 100%;
+  }
+}
